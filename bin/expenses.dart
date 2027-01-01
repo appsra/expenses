@@ -1,4 +1,5 @@
 import 'package:expenses/money.dart';
+import 'package:expenses/totals.dart';
 
 void main() {
   final List<Map<String, dynamic>> expenses = [
@@ -26,6 +27,12 @@ void main() {
       'date': DateTime(2026, 12, 18),
       'category': 'Food',
     },
+    {
+      'title': 'Notebook',
+      'cents': 700,
+      'date': DateTime(2027, 1, 4),
+      'category': 'Supplies',
+    },
   ];
   final valid = expenses.where(isValidExpense).toList();
 
@@ -37,6 +44,8 @@ void main() {
   }
   print('Total ${formatCents(total)}');
   print('${expenses.length - valid.length} to check');
+
+  print('December ${formatCents(totalForMonth(valid, 2026, 12))}');
 }
 
 void printExpense(String title, int amountCents, DateTime date) {
