@@ -143,4 +143,13 @@ void main() {
     expect(summary.totalCents, 1100);
     expect(summary.topCategory, Category.transport);
   });
+
+  test('a month with only a refund has no top category', () {
+    final summary = summarizeMonth(
+      [expense(-500, DateTime(2026, 12, 5))],
+      2026,
+      12,
+    );
+    expect(summary.topCategory, isNull);
+  });
 }

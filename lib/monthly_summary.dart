@@ -53,7 +53,7 @@ MonthlySummary summarizeMonth(List<Expense> expenses, int year, int month) {
   Category? topCategory;
   for (final category in Category.values) {
     final categoryTotal = totals[category];
-    if (categoryTotal == null) {
+    if (categoryTotal == null || categoryTotal <= 0) {
       continue;
     }
     if (topCategory == null || categoryTotal > totals[topCategory]!) {
