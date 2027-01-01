@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:expenses/category.dart';
 import 'package:expenses/expense.dart';
 import 'package:expenses/money.dart';
+import 'package:expenses/parse_amount.dart';
 import 'package:expenses/totals.dart';
 
 void main() {
@@ -55,6 +58,23 @@ void main() {
   for (final entry in totalsByCategory(valid).entries) {
     print('${categoryName(entry.key)} ${formatCents(entry.value)}');
   }
+
+  stdout.write('How much was the taxi? ');
+  final typed = stdin.readLineSync() ?? '';
+  final cents = parseAmount(typed);
+  if (cents == null) {
+    print('Please type an amount, like 4.50');
+    return;
+  }
+  final taxi = Expense(
+    title: 'Taxi',
+    cents: cents,
+    date: DateTime(2026, 12, 21),
+    category: Category.transport,
+  );
+  valid.add(taxi);
+  printExpense(taxi);
+  print('New total ${formatCents(totalOf(valid))}');
 }
 
 void printExpense(Expense expense) {
