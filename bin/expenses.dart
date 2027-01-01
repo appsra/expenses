@@ -37,13 +37,20 @@ void main() {
   final valid = expenses.where(isValidExpense).toList();
 
   var total = 0;
+  var biggest = 0;
+  var biggestTitle = '';
   for (final expense in valid) {
     printExpense(expense['title'], expense['cents'], expense['date']);
     final int cents = expense['cents'];
     total = total + cents;
+    if (cents > biggest) {
+      biggest = cents;
+      biggestTitle = expense['title'];
+    }
   }
   print('Total ${formatCents(total)}');
   print('${expenses.length - valid.length} to check');
+  print('Most expensive, $biggestTitle ${formatCents(biggest)}');
 
   print('December ${formatCents(totalForMonth(valid, 2026, 12))}');
   for (final entry in totalsByCategory(valid).entries) {
