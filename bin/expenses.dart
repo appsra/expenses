@@ -14,11 +14,21 @@ void main() {
       'date': DateTime(2026, 12, 16),
       'category': 'Transport',
     },
+    {
+      'title': 'Lunch',
+      'cents': 960,
+      'date': DateTime(2026, 12, 17),
+      'category': 'Food',
+    },
   ];
 
+  var total = 0;
   for (final expense in expenses) {
     printExpense(expense['title'], expense['cents'], expense['date']);
+    final int cents = expense['cents'];
+    total = total + cents;
   }
+  print('Total ${formatCents(total)}');
 }
 
 void printExpense(String title, int amountCents, DateTime date) {
