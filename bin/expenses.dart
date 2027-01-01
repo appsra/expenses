@@ -1,3 +1,4 @@
+import 'package:expenses/category.dart';
 import 'package:expenses/expense.dart';
 import 'package:expenses/money.dart';
 import 'package:expenses/totals.dart';
@@ -8,31 +9,31 @@ void main() {
       title: 'Coffee beans',
       cents: 1250,
       date: DateTime(2026, 12, 15),
-      category: 'Food',
+      category: Category.food,
     ),
     Expense(
       title: 'Train ticket',
       cents: 1840,
       date: DateTime(2026, 12, 16),
-      category: 'Transport',
+      category: Category.transport,
     ),
     Expense(
       title: 'Lunch',
       cents: 960,
       date: DateTime(2026, 12, 17),
-      category: 'Food',
+      category: Category.food,
     ),
     Expense(
       title: '',
       cents: 500,
       date: DateTime(2026, 12, 18),
-      category: 'Food',
+      category: Category.food,
     ),
     Expense(
       title: 'Notebook',
       cents: 700,
       date: DateTime(2027, 1, 4),
-      category: 'Supplies',
+      category: Category.supplies,
     ),
   ];
   final valid = expenses.where(isValidExpense).toList();
@@ -47,7 +48,7 @@ void main() {
 
   print('December ${formatCents(totalForMonth(valid, 2026, 12))}');
   for (final entry in totalsByCategory(valid).entries) {
-    print('${entry.key} ${formatCents(entry.value)}');
+    print('${categoryName(entry.key)} ${formatCents(entry.value)}');
   }
 }
 

@@ -1,8 +1,10 @@
+import 'package:expenses/category.dart';
+
 class Expense {
   final String title;
   final int cents;
   final DateTime date;
-  final String category;
+  final Category category;
 
   Expense({
     required this.title,

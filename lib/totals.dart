@@ -1,3 +1,4 @@
+import 'package:expenses/category.dart';
 import 'package:expenses/expense.dart';
 
 int totalForMonth(List<Expense> expenses, int year, int month) {
@@ -11,8 +12,8 @@ int totalForMonth(List<Expense> expenses, int year, int month) {
   return total;
 }
 
-Map<String, int> totalsByCategory(List<Expense> expenses) {
-  final totals = <String, int>{};
+Map<Category, int> totalsByCategory(List<Expense> expenses) {
+  final totals = <Category, int>{};
   for (final expense in expenses) {
     final category = expense.category;
     totals[category] = (totals[category] ?? 0) + expense.cents;
