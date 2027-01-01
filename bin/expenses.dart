@@ -35,6 +35,12 @@ void main() {
       date: DateTime(2027, 1, 4),
       category: Category.supplies,
     ),
+    Expense(
+      title: 'Vitamins',
+      cents: 1100,
+      date: DateTime(2026, 12, 20),
+      category: Category.health,
+    ),
   ];
   final valid = expenses.where(isValidExpense).toList();
 
