@@ -29,6 +29,10 @@ The code on `main` is from the latest episode. Each tag is a save point from a v
 | 5 | `ep5-step-1` | An Expense class in place of the maps |
 | 5 | `ep5-step-2` | A Category enum in place of text |
 | 5 | `ep5-step-3` | A shorter total with fold |
+| 6 | `ep6-start` | A health category |
+| 6 | `ep6-step-1` | A note that can be left out |
+| 6 | `ep6-step-2` | An amount typed by a person, with no crash |
+| 6 | `ep6-step-3` | Amounts like 4.5 read correctly |
 
 Challenge answers
 
@@ -38,3 +42,4 @@ Challenge answers
 | 3 | `ep3-challenge-solution` |
 | 4 | `ep4-challenge-solution` |
 | 5 | `ep5-challenge-solution` |
+| 6 | `ep6-challenge-solution` |
