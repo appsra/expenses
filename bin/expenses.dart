@@ -17,6 +17,20 @@ void main() {
 }
 
 void printExpense(String title, int amountCents, DateTime date) {
-  final day = '${date.year}-${date.month}-${date.day}';
-  print('$title cost ${formatCents(amountCents)} on $day');
+  if (isValidExpense(title, amountCents)) {
+    final day = '${date.year}-${date.month}-${date.day}';
+    print('$title cost ${formatCents(amountCents)} on $day');
+  } else {
+    print('Please check this expense');
+  }
+}
+
+bool isValidExpense(String title, int amountCents) {
+  if (title.isEmpty) {
+    return false;
+  }
+  if (amountCents == 0) {
+    return false;
+  }
+  return true;
 }
