@@ -47,9 +47,22 @@ void main() {
     expect(summary.changeCents, -500);
   });
 
-  test('nothing spent last month means the change is the total', () {
+  test('no expenses last month means there is nothing to compare with', () {
     final summary = summarizeMonth(
       [expense(1200, DateTime(2026, 12, 5))],
+      2026,
+      12,
+    );
+    expect(summary.changeCents, isNull);
+  });
+
+  test('expenses last month that add up to zero can still be compared', () {
+    final summary = summarizeMonth(
+      [
+        expense(500, DateTime(2026, 11, 2)),
+        expense(-500, DateTime(2026, 11, 3)),
+        expense(1200, DateTime(2026, 12, 5)),
+      ],
       2026,
       12,
     );

@@ -8,7 +8,9 @@ class MonthlySummary {
   final int totalCents;
 
   // This month minus the month before. Below zero means less was spent.
-  final int changeCents;
+  // Null when the month before has no expenses, so there is nothing to
+  // compare with.
+  final int? changeCents;
 
   // Null when nothing was spent in the month.
   final Category? topCategory;
@@ -35,10 +37,14 @@ MonthlySummary summarizeMonth(List<Expense> expenses, int year, int month) {
   final previousTotal = totalForMonth(expenses, previousYear, previousMonth);
 
   final inMonth = <Expense>[];
+  var previousHasExpenses = false;
   for (final expense in expenses) {
     final date = expense.date;
     if (date.year == year && date.month == month) {
       inMonth.add(expense);
+    }
+    if (date.year == previousYear && date.month == previousMonth) {
+      previousHasExpenses = true;
     }
   }
 
@@ -59,7 +65,7 @@ MonthlySummary summarizeMonth(List<Expense> expenses, int year, int month) {
     year: year,
     month: month,
     totalCents: total,
-    changeCents: total - previousTotal,
+    changeCents: previousHasExpenses ? total - previousTotal : null,
     topCategory: topCategory,
   );
 }

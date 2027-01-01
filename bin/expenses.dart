@@ -112,7 +112,9 @@ void printSummary(MonthlySummary summary) {
   print('$name summary');
   print('  Total ${formatCents(summary.totalCents)}');
   final change = summary.changeCents;
-  if (change > 0) {
+  if (change == null) {
+    print('  Nothing to compare with in $previousName');
+  } else if (change > 0) {
     print('  ${formatCents(change)} more than $previousName');
   } else if (change < 0) {
     print('  ${formatCents(-change)} less than $previousName');
