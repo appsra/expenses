@@ -7,15 +7,16 @@ void main() {
 
   final secondTitle = 'Train ticket';
   final secondCents = 1840;
-
-  final amount = formatCents(amountCents);
-  final day = '${date.year}-${date.month}-${date.day}';
-  final secondAmount = formatCents(secondCents);
+  final secondDate = DateTime(2026, 12, 16);
 
   final totalCents = amountCents + secondCents;
-  final total = formatCents(totalCents);
 
-  print('$title cost $amount on $day');
-  print('$secondTitle cost $secondAmount');
-  print('Total $total');
+  printExpense(title, amountCents, date);
+  printExpense(secondTitle, secondCents, secondDate);
+  print('Total ${formatCents(totalCents)}');
+}
+
+void printExpense(String title, int amountCents, DateTime date) {
+  final day = '${date.year}-${date.month}-${date.day}';
+  print('$title cost ${formatCents(amountCents)} on $day');
 }
