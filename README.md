@@ -25,6 +25,10 @@ The code on `main` is from the latest episode. Each tag is a save point from a v
 | 4 | `ep4-step-3` | Bad expenses left out of the total |
 | 4 | `ep4-step-4` | A total for one month |
 | 4 | `ep4-step-5` | A total for each category |
+| 5 | `ep5-start` | Ready for classes |
+| 5 | `ep5-step-1` | An Expense class in place of the maps |
+| 5 | `ep5-step-2` | A Category enum in place of text |
+| 5 | `ep5-step-3` | A shorter total with fold |
 
 Challenge answers
 
@@ -33,3 +37,4 @@ Challenge answers
 | 2 | `challenge-solution` |
 | 3 | `ep3-challenge-solution` |
 | 4 | `ep4-challenge-solution` |
+| 5 | `ep5-challenge-solution` |
