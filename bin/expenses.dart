@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:expenses/category.dart';
 import 'package:expenses/expense.dart';
 import 'package:expenses/money.dart';
+import 'package:expenses/monthly_summary.dart';
 import 'package:expenses/parse_amount.dart';
 import 'package:expenses/totals.dart';
 
@@ -59,6 +60,8 @@ void main() {
     print('${categoryName(entry.key)} ${formatCents(entry.value)}');
   }
 
+  printSummary(summarizeMonth(valid, 2026, 12));
+
   stdout.write('How much was the taxi? ');
   final typed = stdin.readLineSync() ?? '';
   final cents = parseAmount(typed);
@@ -84,6 +87,41 @@ void printExpense(Expense expense) {
   final note = expense.note;
   if (note != null) {
     print('  $note');
+  }
+}
+
+const monthNames = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+void printSummary(MonthlySummary summary) {
+  final name = monthNames[summary.month - 1];
+  // Month 1 is January, so the month before it is index 11, December.
+  final previousName = monthNames[(summary.month + 10) % 12];
+  print('$name summary');
+  print('  Total ${formatCents(summary.totalCents)}');
+  final change = summary.changeCents;
+  if (change > 0) {
+    print('  ${formatCents(change)} more than $previousName');
+  } else if (change < 0) {
+    print('  ${formatCents(-change)} less than $previousName');
+  } else {
+    print('  Same as $previousName');
+  }
+  final topCategory = summary.topCategory;
+  if (topCategory != null) {
+    print('  Most spent on ${categoryName(topCategory)}');
   }
 }
 
