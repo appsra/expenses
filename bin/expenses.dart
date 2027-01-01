@@ -1,19 +1,24 @@
 import 'package:expenses/money.dart';
 
 void main() {
-  final title = 'Coffee beans';
-  final amountCents = 1250;
-  final date = DateTime(2026, 12, 15);
+  final List<Map<String, dynamic>> expenses = [
+    {
+      'title': 'Coffee beans',
+      'cents': 1250,
+      'date': DateTime(2026, 12, 15),
+      'category': 'Food',
+    },
+    {
+      'title': 'Train ticket',
+      'cents': 1840,
+      'date': DateTime(2026, 12, 16),
+      'category': 'Transport',
+    },
+  ];
 
-  final secondTitle = 'Train ticket';
-  final secondCents = 1840;
-  final secondDate = DateTime(2026, 12, 16);
-
-  final totalCents = amountCents + secondCents;
-
-  printExpense(title, amountCents, date);
-  printExpense(secondTitle, secondCents, secondDate);
-  print('Total ${formatCents(totalCents)}');
+  for (final expense in expenses) {
+    printExpense(expense['title'], expense['cents'], expense['date']);
+  }
 }
 
 void printExpense(String title, int amountCents, DateTime date) {
