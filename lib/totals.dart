@@ -9,3 +9,13 @@ int totalForMonth(List<Map<String, dynamic>> expenses, int year, int month) {
   }
   return total;
 }
+
+Map<String, int> totalsByCategory(List<Map<String, dynamic>> expenses) {
+  final totals = <String, int>{};
+  for (final expense in expenses) {
+    final String category = expense['category'];
+    final int cents = expense['cents'];
+    totals[category] = (totals[category] ?? 0) + cents;
+  }
+  return totals;
+}

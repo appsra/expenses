@@ -46,6 +46,9 @@ void main() {
   print('${expenses.length - valid.length} to check');
 
   print('December ${formatCents(totalForMonth(valid, 2026, 12))}');
+  for (final entry in totalsByCategory(valid).entries) {
+    print('${entry.key} ${formatCents(entry.value)}');
+  }
 }
 
 void printExpense(String title, int amountCents, DateTime date) {
