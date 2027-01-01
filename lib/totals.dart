@@ -1,6 +1,10 @@
 import 'package:expenses/category.dart';
 import 'package:expenses/expense.dart';
 
+int totalOf(List<Expense> expenses) {
+  return expenses.fold(0, (sum, expense) => sum + expense.cents);
+}
+
 int totalForMonth(List<Expense> expenses, int year, int month) {
   var total = 0;
   for (final expense in expenses) {

@@ -38,12 +38,10 @@ void main() {
   ];
   final valid = expenses.where(isValidExpense).toList();
 
-  var total = 0;
   for (final expense in valid) {
     printExpense(expense);
-    total = total + expense.cents;
   }
-  print('Total ${formatCents(total)}');
+  print('Total ${formatCents(totalOf(valid))}');
   print('${expenses.length - valid.length} to check');
 
   print('December ${formatCents(totalForMonth(valid, 2026, 12))}');
