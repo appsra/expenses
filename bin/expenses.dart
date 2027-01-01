@@ -20,31 +20,35 @@ void main() {
       'date': DateTime(2026, 12, 17),
       'category': 'Food',
     },
+    {
+      'title': '',
+      'cents': 500,
+      'date': DateTime(2026, 12, 18),
+      'category': 'Food',
+    },
   ];
+  final valid = expenses.where(isValidExpense).toList();
 
   var total = 0;
-  for (final expense in expenses) {
+  for (final expense in valid) {
     printExpense(expense['title'], expense['cents'], expense['date']);
     final int cents = expense['cents'];
     total = total + cents;
   }
   print('Total ${formatCents(total)}');
+  print('${expenses.length - valid.length} to check');
 }
 
 void printExpense(String title, int amountCents, DateTime date) {
-  if (isValidExpense(title, amountCents)) {
-    final day = '${date.year}-${date.month}-${date.day}';
-    print('$title cost ${formatCents(amountCents)} on $day');
-  } else {
-    print('Please check this expense');
-  }
+  final day = '${date.year}-${date.month}-${date.day}';
+  print('$title cost ${formatCents(amountCents)} on $day');
 }
 
-bool isValidExpense(String title, int amountCents) {
-  if (title.isEmpty) {
+bool isValidExpense(Map<String, dynamic> expense) {
+  if (expense['title'].isEmpty) {
     return false;
   }
-  if (amountCents == 0) {
+  if (expense['cents'] == 0) {
     return false;
   }
   return true;
