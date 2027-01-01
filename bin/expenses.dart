@@ -14,6 +14,7 @@ void main() {
   printExpense(title, amountCents, date);
   printExpense(secondTitle, secondCents, secondDate);
   print('Total ${formatCents(totalCents)}');
+  print('Refund ${formatCents(-340)}');
 }
 
 void printExpense(String title, int amountCents, DateTime date) {
