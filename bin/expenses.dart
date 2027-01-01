@@ -4,5 +4,5 @@ void main() {
 
   final amount = (amountCents / 100).toStringAsFixed(2);
 
-  print('$title cost $amount');
+  print('$title cost \$$amount');
 }
