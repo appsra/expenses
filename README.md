@@ -19,6 +19,12 @@ The code on `main` is from the latest episode. Each tag is a save point from a v
 | 3 | `ep3-step-2` | formatCents in its own file |
 | 3 | `ep3-step-3` | The printExpense function |
 | 3 | `ep3-step-4` | A check for bad expenses |
+| 4 | `ep4-start` | The minus sign in front of a refund |
+| 4 | `ep4-step-1` | A list of expenses and a loop |
+| 4 | `ep4-step-2` | The total, added up in the loop |
+| 4 | `ep4-step-3` | Bad expenses left out of the total |
+| 4 | `ep4-step-4` | A total for one month |
+| 4 | `ep4-step-5` | A total for each category |
 
 Challenge answers
 
@@ -26,3 +32,4 @@ Challenge answers
 |---|---|
 | 2 | `challenge-solution` |
 | 3 | `ep3-challenge-solution` |
+| 4 | `ep4-challenge-solution` |
