@@ -34,6 +34,7 @@ void main() {
       cents: 700,
       date: DateTime(2027, 1, 4),
       category: Category.supplies,
+      note: 'For the Dart course',
     ),
     Expense(
       title: 'Vitamins',
@@ -60,6 +61,10 @@ void printExpense(Expense expense) {
   final date = expense.date;
   final day = '${date.year}-${date.month}-${date.day}';
   print('${expense.title} cost ${formatCents(expense.cents)} on $day');
+  final note = expense.note;
+  if (note != null) {
+    print('  $note');
+  }
 }
 
 bool isValidExpense(Expense expense) {
