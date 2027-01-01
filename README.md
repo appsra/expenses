@@ -33,6 +33,9 @@ The code on `main` is from the latest episode. Each tag is a save point from a v
 | 6 | `ep6-step-1` | A note that can be left out |
 | 6 | `ep6-step-2` | An amount typed by a person, with no crash |
 | 6 | `ep6-step-3` | Amounts like 4.5 read correctly |
+| 7 | `ep7-start` | A dollar sign in front of the amount |
+| 7 | `ep7-step-1` | The monthly summary, as the agent first wrote it |
+| 7 | `ep7-step-2` | No comparison when the month before is empty |
 
 Challenge answers
 
@@ -43,3 +46,4 @@ Challenge answers
 | 4 | `ep4-challenge-solution` |
 | 5 | `ep5-challenge-solution` |
 | 6 | `ep6-challenge-solution` |
+| 7 | `ep7-challenge-solution` |
