@@ -1,3 +1,4 @@
 void main() {
-  print('Coffee beans');
+  final title = 'Coffee beans';
+  print(title);
 }
